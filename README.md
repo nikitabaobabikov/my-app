@@ -1,16 +1,36 @@
-# React + Vite
+# Разработка интерактивной формы авторизации
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Работу выполнил: Бабиков Никита, РИС-25-2
 
-Currently, two official plugins are available:
+Ниже указаны инструкции по запуску, даны ответы на открытые вопросы
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 1. «Нативные» технологии
 
-## React Compiler
+❓ *Accessibility* было обеспечено следующим образом:
+- Использованы `<header>`, `<main>`, `<form>`, `<footer>`, чтобы структурировать страницу для скринридеров
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- В качестве подхода к верстке использовалась **блочная верстка** для центрирования всей страницы и внутри формы, т.к. элементы идут друг под другом
 
-## Expanding the ESLint configuration
+- Для полей ввода добавлен атрибут `aria-label`, чтобы скринридер считывал информацию о том, что вводить, и `aria-required="true"`, чтобы пользователю сообщали об обязательности заполнения
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+❓ Использован *один брейкпоинт* `@media screen and (max-width: 500px)`, поскольку ширина 500px - граница, на которой стандартная карточка формы перестает помещаться на экранах мобильных телефонов
+
+❓ Для функции **«Запомнить меня»** использован `localStorage`. Он позволяет хранит данные бессрочно только в браузере пользователя, что идеально подходит для сохранения логина
+
+❓ В коде мной были использованы и стрелочные, и именованные функции. Стрелочные позволяли получить более короткий код в одну строку, а именованная функция (`validatePassword`) проверяла сложную логику пароля
+
+
+
+### 2.	Подключение инфраструктуры
+
+❓ В ходе работы был выбран **npm**, т.к. он предустановлен с Node.js, является *стандартом* для большинства проектов и позволяет удобно *устанавливать и обновлять инструменты*, необходимые проекту
+
+❓ Была использована стандартная генерация конфигурации от TypeScript (`npx tsc --init`), оставлен *строгий* режим (`strict: true`), чтобы TypeScript требовал явного указания типов и запрещал неявный, а также добавлен флаг `"noEmit": true`, чтобы компилятор TypeScript только проверял типы
+
+❓ **Vite** был выбран потому, что он обеспечивает *мгновенный запуск* дев-сервера и быструю сборку за счет использования нативных ES-модулей
+
+❓ Для написания более *аккуратного кода* в едином *стайл-гайде* использован **ESLint** с плагинами для TypeScript
+
+❓ Чтобы автоматически приводить код к единому виду, используется **Prettier** для избежания споров о форматировании
+
+❓ **Vitest** работает на той же конфигурации Vite, что обеспечивает *быструю работу тестов* без дополнительной настройки

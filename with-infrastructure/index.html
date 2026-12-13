@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="index.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход в My-app, войти | My-app</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <h1>Вход в аккаунт</h1>
+      </header>
+      <main>
+        <section id="form-fields">
+          <form name="loginForm">
+            <p><button type="button">Войти c аккаунтом Google</button></p>
+            <p><button type="button">Войти с помощью Microsoft</button></p>
+            <p class="or">или</p>
+            <div class="form-field">
+              <input
+                id="login"
+                type="text"
+                name="login"
+                placeholder="Эл. почта или телефон"
+                autocomplete="username"
+                aria-required="true"
+                aria-label="Эл. почта или телефон"
+              />
+              <p class="error" name="loginLength" aria-live="polite">
+                Длина логина должна быть не менее 3 символов
+              </p>
+            </div>
+
+            <div class="form-field">
+              <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                autocomplete="current-password"
+                aria-required="true"
+                aria-label="Пароль"
+              />
+              <p class="error" name="passLength" aria-live="polite">
+                Длина должна быть не меньше 8
+              </p>
+              <p class="error" name="digit" aria-live="polite">
+                Хотя бы одна цифра
+              </p>
+              <p class="error" name="uppercase" aria-live="polite">
+                Хотя бы одна латинская заглавная буква
+              </p>
+              <p class="error" name="lowercase" aria-live="polite">
+                Хотя бы одна латинская прописная буква
+              </p>
+              <p class="error" name="punctuation" aria-live="polite">
+                Хотя бы один знак пунктуации
+              </p>
+            </div>
+            <a href="#">Забыли пароль?</a>
+            <p>
+              <label>
+                <input type="checkbox" name="remember" />
+                Запомнить меня
+              </label>
+            </p>
+            <button type="submit">Войти</button>
+            <p class="signup-link">
+              Не зарегистрированы на нашем сайте? <a href="#">Присоединиться</a>
+            </p>
+          </form>
+        </section>
+      </main>
+      <footer class="page-footer">
+        <p>My-app 2026</p>
+      </footer>
+    </div>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>
